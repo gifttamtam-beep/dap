@@ -1,0 +1,279 @@
+Traceback (most recent call last):
+  File "/home/projectdev3/projectdev3/passenger_wsgi.py", line 8, in <module>
+    wsgi = imp.load_source('wsgi', 'app.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python311/lib64/python3.11/imp.py", line 172, in load_source
+    module = _load(spec)
+             ^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 721, in _load
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "app.py", line 665
+    app.run(debug=True)
+    ^
+IndentationError: expected an indented block after 'if' statement on line 664
+Traceback (most recent call last):
+  File "/home/projectdev3/projectdev3/passenger_wsgi.py", line 8, in <module>
+    wsgi = imp.load_source('wsgi', 'app.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python311/lib64/python3.11/imp.py", line 172, in load_source
+    module = _load(spec)
+             ^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 721, in _load
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "app.py", line 665
+    app.run(debug=True)
+    ^
+IndentationError: expected an indented block after 'if' statement on line 664
+Traceback (most recent call last):
+  File "/home/projectdev3/projectdev3/passenger_wsgi.py", line 8, in <module>
+    wsgi = imp.load_source('wsgi', 'app.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python311/lib64/python3.11/imp.py", line 172, in load_source
+    module = _load(spec)
+             ^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 721, in _load
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "app.py", line 665
+    app.run(debug=True)
+    ^
+IndentationError: expected an indented block after 'if' statement on line 664
+Traceback (most recent call last):
+  File "/home/projectdev3/projectdev3/passenger_wsgi.py", line 8, in <module>
+    wsgi = imp.load_source('wsgi', 'app.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python311/lib64/python3.11/imp.py", line 172, in load_source
+    module = _load(spec)
+             ^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 721, in _load
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "app.py", line 665
+    app.run(debug=True)
+    ^
+IndentationError: expected an indented block after 'if' statement on line 664
+Traceback (most recent call last):
+  File "/home/projectdev3/projectdev3/passenger_wsgi.py", line 8, in <module>
+    wsgi = imp.load_source('wsgi', 'app.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python311/lib64/python3.11/imp.py", line 172, in load_source
+    module = _load(spec)
+             ^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 721, in _load
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "app.py", line 665
+    app.run(debug=True)
+    ^
+IndentationError: expected an indented block after 'if' statement on line 664
+Traceback (most recent call last):
+  File "/home/projectdev3/projectdev3/passenger_wsgi.py", line 8, in <module>
+    wsgi = imp.load_source('wsgi', 'app.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python311/lib64/python3.11/imp.py", line 172, in load_source
+    module = _load(spec)
+             ^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 721, in _load
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "app.py", line 665
+    app.run(debug=True)
+    ^
+IndentationError: expected an indented block after 'if' statement on line 664
+Traceback (most recent call last):
+  File "/home/projectdev3/projectdev3/passenger_wsgi.py", line 8, in <module>
+    wsgi = imp.load_source('wsgi', 'app.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/alt/python311/lib64/python3.11/imp.py", line 172, in load_source
+    module = _load(spec)
+             ^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 721, in _load
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "app.py", line 665
+    app.run(debug=True)
+    ^
+IndentationError: expected an indented block after 'if' statement on line 664
+[2025-08-30 19:30:14,067] ERROR in app: Exception on /list_domain [GET]
+Traceback (most recent call last):
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app.py", line 324, in list_domain
+    return render_template('list_domain.html', domains=domains, page=page, total_pages=total_pages, menu='list_domain', q=q, offset=offset, total_domains=total_domains)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/projectdev3/projectdev3/templates/list_domain.html", line 278, in top-level template code
+    {% include "_sidebar.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/projectdev3/templates/_sidebar.html", line 30, in top-level template code
+    <a href="{{ url_for('users_manage') }}" class="nav-link {% if menu == 'users' %}active{% endif %}">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/werkzeug/routing/map.py", line 926, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'users_manage'. Did you mean 'dashboard_main' instead?
+[2025-08-30 19:30:15,296] ERROR in app: Exception on /list_domain [GET]
+Traceback (most recent call last):
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app.py", line 324, in list_domain
+    return render_template('list_domain.html', domains=domains, page=page, total_pages=total_pages, menu='list_domain', q=q, offset=offset, total_domains=total_domains)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/projectdev3/projectdev3/templates/list_domain.html", line 278, in top-level template code
+    {% include "_sidebar.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/projectdev3/templates/_sidebar.html", line 30, in top-level template code
+    <a href="{{ url_for('users_manage') }}" class="nav-link {% if menu == 'users' %}active{% endif %}">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/werkzeug/routing/map.py", line 926, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'users_manage'. Did you mean 'dashboard_main' instead?
+[2025-08-30 19:30:17,936] ERROR in app: Exception on / [GET]
+Traceback (most recent call last):
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app.py", line 295, in dashboard_main
+    return render_template('dashboard.html', total_domains=total_domains, total_aman=total_aman, total_blokir=total_blokir, menu='dashboard')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/projectdev3/projectdev3/templates/dashboard.html", line 92, in top-level template code
+    {% include "_sidebar.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/projectdev3/templates/_sidebar.html", line 30, in top-level template code
+    <a href="{{ url_for('users_manage') }}" class="nav-link {% if menu == 'users' %}active{% endif %}">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/werkzeug/routing/map.py", line 926, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'users_manage'. Did you mean 'dashboard_main' instead?
+[2025-08-30 19:51:49,470] ERROR in app: Exception on /list_domain [GET]
+Traceback (most recent call last):
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app.py", line 495, in list_domain
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/projectdev3/projectdev3/templates/list_domain.html", line 29, in top-level template code
+    data-next-check="{{ settings.next_check_time }}">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/projectdev3/virtualenv/projectdev3/3.11/lib/python3.11/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'settings' is undefined

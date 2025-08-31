@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>List Domain | Panel Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bs-primary: #f97316;
+      --bs-primary-hover: #ea580c;
+    }
+    body { background: #f8fafc; font-family: sans-serif; }
+    .page-header { background: #eef5ff; border-radius: 0.75rem; padding: 1rem; margin-bottom: 1.5rem; }
+    .btn { border-radius: 0.5rem; font-weight: 600; }
+    .table-container { background: white; border-radius: 0.75rem; box-shadow: 0 4px 12px rgb(0 0 0 / 0.05); }
+  </style>
+</head>
+<body>
+  <div class="container-fluid py-4">
+    <!-- Header -->
+    <header class="page-header d-flex justify-content-between align-items-center">
+      <h4><i class="bi bi-list-ul"></i> List Domain</h4>
+      <div class="d-flex gap-2 align-items-center">
+        <!-- GLOBAL TIMER -->
+        <button 
+          class="btn btn-outline-primary" 
+          id="global-timer-btn"
+          data-next-check="{{ settings.next_check_time }}">
+          ⏱ Timer
+        </button>
+        <input type="number" id="global-interval" value="{{ settings.global_interval or 15 }}" min="1" style="width:80px;" class="form-control form-control-sm">
+        <small class="text-muted">menit</small>
+        <button class="btn btn-success" id="set-global-timer">Set Timer</button>
+      </div>
+    </header>
+
+    <!-- Action Buttons -->
+    <div class="mb-3 d-flex gap-2">
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTambahDomain">
+        <i class="bi bi-plus-circle me-1"></i> Tambah
+      </button>
+      <a href="{{ url_for('cek_all_domain') }}" class="btn btn-success">
+        <i class="bi bi-shield-check me-1"></i> Cek All
+      </a>
+      <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalHapusSemuaDomain">
+        <i class="bi bi-trash me-1"></i> Hapus Semua
+      </button>
+    </div>
+
+    <!-- Table -->
+    <section class="table-container p-3">
+      <div class="table-responsive">
+        <table id="tabel-domain" class="table table-striped table-hover align-middle">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Domain</th>
+              <th>Status</th>
+              <th>Monitoring</th>
+              <th>Terakhir Dicek</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for domain in domains %}
+            <tr>
+              <td>{{ loop.index + offset }}</td>
+              <td>{{ domain.domain }}</td>
+              <td>
+                {% if domain.status and domain.status|lower == 'aman' %}
+                  <span class="badge bg-info text-dark">AMAN</span>
+                {% elif domain.status and domain.status|lower == 'diblokir' %}
+                  <span class="badge bg-danger">DIBLOKIR</span>
+                {% elif domain.status %}
+                  <span class="badge bg-secondary">{{ domain.status }}</span>
+                {% else %}
+                  <span class="badge bg-secondary">Unknown</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="form-check form-switch">
+                  <input 
+                    class="form-check-input toggle-monitoring" 
+                    type="checkbox" 
+                    data-domain-id="{{ domain.id }}" 
+                    {% if domain.monitoring_enabled %}checked{% endif %}>
+                  <label class="form-check-label">ON</label>
+                </div>
+              </td>
+              <td>{{ domain.last_checked or '-' }}</td>
+              <td>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="{{ url_for('cek_status_domain', domain_id=domain.id) }}" class="btn btn-warning btn-sm">Cek Status</a>
+                  <button type="button"
+                    class="btn btn-info btn-sm"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalEditDomain"
+                    data-domain-id="{{ domain.id }}"
+                    data-domain-name="{{ domain.domain }}">
+                    Edit
+                  </button>
+                  <a href="{{ url_for('hapus_domain', domain_id=domain.id) }}" 
+                    class="btn btn-danger btn-sm" 
+                    onclick="return confirm('Yakin ingin hapus domain ini?');">
+                    Hapus
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-4">Belum ada domain ditambahkan.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL TAMBAH DOMAIN -->
+  <div class="modal fade" id="modalTambahDomain" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form method="post" action="{{ url_for('add_domain') }}">
+        <div class="modal-content">
+          <div class="modal-header"><h5 class="modal-title">Tambah Domain</h5></div>
+          <div class="modal-body">
+            <textarea name="domains" class="form-control" rows="3" required placeholder="contoh.com"></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT DOMAIN -->
+  <div class="modal fade" id="modalEditDomain" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form method="post" id="formEditDomain">
+        <div class="modal-content">
+          <div class="modal-header"><h5 class="modal-title">Edit Domain</h5></div>
+          <div class="modal-body">
+            <input type="text" name="domain" id="editDomainInput" class="form-control" required />
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Update</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL HAPUS SEMUA -->
+  <div class="modal fade" id="modalHapusSemuaDomain" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form method="post" action="{{ url_for('hapus_semua_domain') }}">
+        <div class="modal-content">
+          <div class="modal-header"><h5 class="modal-title">Hapus Semua Domain</h5></div>
+          <div class="modal-body">
+            <div class="alert alert-danger">Semua domain akan dihapus permanen!</div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-danger">Hapus Semua</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Modal edit domain
+    document.addEventListener('DOMContentLoaded', function () {
+      const editModal = document.getElementById('modalEditDomain');
+      editModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const domainId = button.getAttribute('data-domain-id');
+        const domainName = button.getAttribute('data-domain-name');
+        document.getElementById('editDomainInput').value = domainName;
+        document.getElementById('formEditDomain').action = '/edit_domain/' + domainId;
+      });
+    });
+
+    // Toggle monitoring
+    document.querySelectorAll('.toggle-monitoring').forEach(toggle => {
+      toggle.addEventListener('change', function () {
+        const domainId = this.dataset.domainId;
+        fetch(`/toggle_monitoring/${domainId}`, { method: 'POST' })
+          .then(res => res.json())
+          .then(data => { console.log("Monitoring:", data.enabled); });
+      });
+    });
+
+    // ===== GLOBAL TIMER SCRIPT =====
+    function startGlobalCountdown(button, nextCheck) {
+      function updateTimer() {
+        const now = new Date().getTime();
+        const target = new Date(nextCheck).getTime();
+        let remaining = Math.floor((target - now) / 1000);
+
+        if (remaining <= 0) {
+          button.innerText = "Cek Ulang 🔄";
+          // auto cek all domain
+          fetch(`/cek_all_domain`)
+            .then(() => {
+              fetch(`/get_global_timer`)
+                .then(res => res.json())
+                .then(data => {
+                  nextCheck = data.next_check_time;
+                  startGlobalCountdown(button, nextCheck);
+                });
+            });
+        } else {
+          let m = Math.floor(remaining / 60);
+          let s = remaining % 60;
+          button.innerText = `⏱ ${m}:${s.toString().padStart(2,'0')}`;
+          setTimeout(updateTimer, 1000);
+        }
+      }
+      updateTimer();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("global-timer-btn");
+
+      // start timer saat load
+      if (btn.dataset.nextCheck) {
+        startGlobalCountdown(btn, btn.dataset.nextCheck);
+      }
+
+      // update interval global
+      document.getElementById("set-global-timer").addEventListener("click", () => {
+        const interval = document.getElementById("global-interval").value;
+        fetch(`/update_global_interval`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ interval })
+        })
+        .then(res => res.json())
+        .then(data => {
+          startGlobalCountdown(btn, data.next_check_time);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

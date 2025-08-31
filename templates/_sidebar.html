@@ -1,0 +1,48 @@
+<div class="sidebar flex-column d-flex justify-content-between">
+    <div>
+        <div class="sidebar-brand">
+                TRUST POSITIF
+            </div>
+        <ul class="nav flex-column mt-3">
+            {% if 'dashboard' in session.permissions %}
+            <li class="nav-item">
+                <a href="{{ url_for('dashboard_main') }}" class="nav-link {% if menu == 'dashboard' %}active{% endif %}">
+                    <i class="bi bi-speedometer"></i> Dashboard
+                </a>
+            </li>
+            {% endif %}
+            {% if 'list_domain' in session.permissions %}
+            <li class="nav-item">
+                <a href="{{ url_for('list_domain') }}" class="nav-link {% if menu == 'list_domain' %}active{% endif %}">
+                    <i class="bi bi-list-ul"></i> List Domain
+                </a>
+            </li>
+            {% endif %}
+            {% if 'setting_telegram' in session.permissions %}
+            <li class="nav-item">
+                <a href="{{ url_for('setting_telegram') }}" class="nav-link {% if menu == 'setting_telegram' %}active{% endif %}">
+                    <i class="bi bi-gear-fill"></i> Setting Telegram
+                </a>
+            </li>
+            {% endif %}
+            {% if 'users' in session.permissions %}
+            <li class="nav-item">
+                <a href="{{ url_for('users_manage') }}" class="nav-link {% if menu == 'users' %}active{% endif %}">
+                    <i class="bi bi-people"></i> Manajemen User
+                </a>
+            </li>
+            {% endif %}
+            {# MENU INBOX KHUSUS OWNER #}
+            {% if session.role == 'owner' %}
+            <li class="nav-item">
+                <a href="{{ url_for('inbox') }}" class="nav-link {% if menu == 'inbox' %}active{% endif %}">
+                    <i class="bi bi-inbox"></i> Inbox
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+    <a href="{{ url_for('logout') }}" class="nav-link logout-link mb-3 text-center">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+</div>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Setting Telegram</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: #f8fafc;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: #f8f9fa;
+            border-right: 1px solid #eee;
+            padding: 24px 16px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .sidebar-brand {
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #111;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            font-size: 15px;
+            color: #333;
+            border-radius: 12px;
+            transition: 0.2s ease-in-out;
+        }
+
+        .nav-link .bi {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #e9ecef;
+            color: #111;
+        }
+
+        .nav-link.active {
+            background: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            font-weight: 600;
+        }
+
+        .nav-link.active .bi {
+            background: #f97316;
+            color: white;
+        }
+        
+        .logout-link {
+            background: #fef2f2;
+            color: #ef4444 !important;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .logout-link:hover {
+            background: #fee2e2;
+        }
+
+        /* Updated Card Styling */
+        .content-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            font-size: 14px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-control:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 0.25rem rgba(249, 115, 22, 0.25);
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 10px 20px;
+        }
+
+        .btn-primary {
+            background-color: #f97316;
+            border-color: #f97316;
+        }
+
+        .btn-primary:hover {
+            background-color: #ea580c;
+            border-color: #ea580c;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .form-text {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+            padding: 12px 16px;
+        }
+
+        .page-header {
+            background: #eef5ff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 12px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="d-flex">
+    <!-- Sidebar -->
+    {% include "_sidebar.html" %}
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 p-4">
+        <!-- Header -->
+        <div class="page-header">
+            <h4 class="mb-1 fw-bold"><i class="bi bi-gear-fill"></i> Setting Telegram</h4>
+            <span class="text-secondary" style="font-size:15px;">
+                Atur ke mana bot mengirim laporan otomatis (bisa ke pribadi dan/atau ke grup/channel)
+            </span>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} auto-dismiss">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Form Settings -->
+        <div class="content-card">
+            <form method="post">
+                <div class="mb-4">
+                    <label class="form-label">ID Chat Pribadi Telegram</label>
+                    <input type="text" class="form-control" name="telegram_private_id" placeholder="Contoh: 123456789"
+                           value="{{ setting.telegram_private_id if setting and setting.telegram_private_id is not none else '' }}">
+                    <div class="form-text">Kosongkan jika tidak ingin mengirim ke pribadi.</div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">ID Chat Grup/Channel Telegram</label>
+                    <input type="text" class="form-control" name="telegram_group_id" placeholder="Contoh: -1001234567890"
+                           value="{{ setting.telegram_group_id if setting and setting.telegram_group_id is not none else '' }}">
+                    <div class="form-text">Kosongkan jika tidak ingin mengirim ke grup/channel.<br>
+                        <b>Catatan:</b> Bot harus menjadi admin di grup/channel tujuan.</div>
+                </div>
+                <button class="btn btn-primary px-4">Simpan Setting</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+setTimeout(function(){
+    document.querySelectorAll('.auto-dismiss').forEach(function(el){
+        el.style.display = 'none';
+    });
+}, 5000);
+</script>
+</body>
+</html>

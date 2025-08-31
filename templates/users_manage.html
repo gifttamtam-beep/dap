@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manajemen User</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: #f8f9fa;
+            border-right: 1px solid #eee;
+            padding: 24px 16px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .sidebar-brand {
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #111;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            font-size: 15px;
+            color: #333;
+            border-radius: 12px;
+            transition: 0.2s ease-in-out;
+        }
+
+        .nav-link .bi {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #e9ecef;
+            color: #111;
+        }
+
+        .nav-link.active {
+            background: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            font-weight: 600;
+        }
+
+        .nav-link.active .bi {
+            background: #f97316;
+            color: white;
+        }
+
+        .logout-link {
+            background: #fef2f2;
+            color: #ef4444 !important;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .logout-link:hover {
+            background: #fee2e2;
+        }
+
+        /* Main Content Styles */
+        .page-header {
+            background: #eef5ff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        .page-header h4 {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .page-header span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Card Styles */
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+            border: none;
+        }
+
+        .card-header {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 24px;
+            font-weight: 600;
+            color: #1e293b;
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Form Styles */
+        .form-control {
+            border-radius: 10px;
+            font-size: 14px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-control:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 0.25rem rgba(249, 115, 22, 0.25);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .form-text {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        /* Button Styles */
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 10px 20px;
+        }
+
+        .btn-primary {
+            background-color: #f97316;
+            border-color: #f97316;
+        }
+
+        .btn-primary:hover {
+            background-color: #ea580c;
+            border-color: #ea580c;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        /* Table Styles */
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background: #f1f5f9;
+        }
+
+        .table th {
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table td {
+            padding: 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        /* Badge Styles */
+        .badge {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .badge.bg-primary {
+            background-color: #3b82f6 !important;
+        }
+
+        /* Alert Styles */
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+            padding: 12px 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 12px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .form-check-inline {
+                display: block;
+                margin-right: 0;
+                margin-bottom: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="d-flex">
+    <!-- Sidebar -->
+    {% include "_sidebar.html" %}
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 p-4">
+        <!-- Header -->
+        <div class="page-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-1"><i class="bi bi-people"></i> Manajemen User</h4>
+                    <span>Tambahkan, edit, dan atur hak akses user panel di sini.</span>
+                </div>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} auto-dismiss">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- FORM TAMBAH/EDIT USER -->
+        <div class="content-card mb-4">
+            <div class="card-header"><b>{% if edit_user %}Edit User{% else %}Tambah User Baru{% endif %}</b></div>
+            <div class="card-body">
+                <form method="post" action="{{ url_for('users_manage') }}{% if edit_user %}?edit_id={{ edit_user.id }}{% endif %}">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control"
+                            {% if edit_user %} value="{{ edit_user.username }}" readonly {% else %} required {% endif %}>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{% if edit_user %}Password (kosongkan jika tidak diganti){% else %}Password{% endif %}</label>
+                        <input type="password" name="password" class="form-control" {% if not edit_user %} required {% endif %}>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fitur/Menu yang Bisa Diakses:</label>
+                        <div class="d-flex flex-wrap gap-3">
+                            {% for menu in menu_options %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="permissions" value="{{ menu[0] }}"
+                                    {% if menu[0] in user_permissions %} checked {% endif %}>
+                                    <label class="form-check-label">{{ menu[1] }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Max Domains</label>
+                        <input type="number" min="1" name="max_domains" class="form-control"
+                            value="{% if edit_user %}{{ edit_user.max_domains or 10 }}{% else %}10{% endif %}" required>
+                        <div class="form-text">Batas maksimal domain yang bisa ditambahkan user ini.</div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-primary" type="submit">
+                            {% if edit_user %}Update User{% else %}Simpan User{% endif %}
+                        </button>
+                        {% if edit_user %}
+                            <a href="{{ url_for('users_manage') }}" class="btn btn-outline-secondary ms-2">Batal</a>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- TABEL USER -->
+        <div class="content-card">
+            <div class="card-header"><b>Daftar User</b></div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Username</th>
+                                <th>Akses Fitur</th>
+                                <th>Max Domains</th>
+                                <th width="180">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Owner tampil satu baris di atas -->
+                            <tr style="background-color: #f8f9fa;">
+                                <td><b>-</b></td>
+                                <td><b>Owner: {{ owner_name }}</b></td>
+                                <td><b>Semua fitur</b></td>
+                                <td><b>-</b></td>
+                                <td></td>
+                            </tr>
+                            {% for user in userlist %}
+                                {% if user.username != owner_name %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td>{{ user.username }}</td>
+                                    <td>
+                                        {% set perms = user.permissions | safe | loads %}
+                                        <div class="d-flex flex-wrap gap-1">
+                                            {% for code, name in menu_options %}
+                                                {% if code in perms %}
+                                                    <span class="badge bg-primary">{{ name }}</span>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </td>
+                                    <td>{{ user.max_domains or '-' }}</td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <a href="{{ url_for('users_manage') }}?edit_id={{ user.id }}" class="btn btn-warning btn-sm">
+                                                <i class="bi bi-pencil"></i> Edit
+                                            </a>
+                                            <a href="{{ url_for('delete_user', user_id=user.id) }}" class="btn btn-danger btn-sm"
+                                               onclick="return confirm('Hapus user?');">
+                                                <i class="bi bi-trash"></i> Hapus
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Alert auto-dismiss in 5 seconds
+setTimeout(function(){
+    document.querySelectorAll('.auto-dismiss').forEach(function(el){
+        el.style.display = 'none';
+    });
+}, 5000);
+</script>
+</body>
+</html>

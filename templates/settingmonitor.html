@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Setting Monitor | Panel Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    /* Reuse the same styles from list_domain.html */
+    :root {
+      --bs-primary: #f97316;
+      --bs-primary-hover: #ea580c;
+    }
+    
+    body {
+      margin: 0;
+      background: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      color: #334155;
+    }
+    
+    .page-header {
+      background: #eef5ff;
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    
+    .card {
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.05);
+      border: none;
+    }
+    
+    .form-range::-webkit-slider-thumb {
+      background: var(--bs-primary);
+    }
+    
+    .form-range::-moz-range-thumb {
+      background: var(--bs-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="d-flex" style="min-height: 100vh;">
+    <!-- Sidebar -->
+    {% include "_sidebar.html" %}
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4">
+      <!-- Header -->
+      <header class="page-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div>
+            <h4 class="mb-1">
+              <i class="bi bi-gear"></i> Setting Monitor
+            </h4>
+            <span>Pengaturan Auto Monitoring Domain</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-4">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} auto-dismiss" role="alert">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% endwith %}
+
+      <!-- Settings Card -->
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Auto Monitoring Settings</h5>
+          <p class="card-text">Atur interval pemeriksaan otomatis untuk domain Anda.</p>
+          
+          <form method="post" action="{{ url_for('save_monitor_settings') }}">
+            <div class="mb-3">
+              <label for="monitorInterval" class="form-label">Interval Monitoring (menit)</label>
+              <input type="range" class="form-range" id="monitorInterval" name="interval" 
+                     min="5" max="60" step="5" value="{{ session.get('monitor_interval', 15) }}"
+                     oninput="updateIntervalValue(this.value)">
+              <div class="d-flex justify-content-between">
+                <small>5 menit</small>
+                <span id="intervalValue" class="fw-bold">{{ session.get('monitor_interval', 15) }} menit</span>
+                <small>60 menit</small>
+              </div>
+            </div>
+            
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" id="autoMonitoring" name="auto_monitoring" 
+                     {{ 'checked' if session.get('auto_monitoring', False) else '' }}>
+              <label class="form-check-label" for="autoMonitoring">Aktifkan Auto Monitoring</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+            <a href="{{ url_for('list_domain') }}" class="btn btn-secondary">Kembali</a>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function updateIntervalValue(value) {
+      document.getElementById('intervalValue').textContent = value + ' menit';
+    }
+    
+    // Auto dismiss alert after 5 seconds
+    setTimeout(() => {
+      document.querySelectorAll('.auto-dismiss').forEach(el => {
+        el.style.transition = "opacity 0.5s ease-out";
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 600);
+      });
+    }, 5000);
+  </script>
+</body>
+</html>

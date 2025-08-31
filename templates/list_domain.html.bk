@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>List Domain | Panel Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: #f8f9fa;
+            border-right: 1px solid #eee;
+            padding: 24px 16px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .sidebar-brand {
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #111;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            font-size: 15px;
+            color: #333;
+            border-radius: 12px;
+            transition: 0.2s ease-in-out;
+        }
+
+        .nav-link .bi {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #e9ecef;
+            color: #111;
+        }
+
+        .nav-link.active {
+            background: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            font-weight: 600;
+        }
+
+        .nav-link.active .bi {
+            background: #f97316;
+            color: white;
+        }
+
+        .logout-link {
+            background: #fef2f2;
+            color: #ef4444 !important;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .logout-link:hover {
+            background: #fee2e2;
+        }
+
+        /* Main Content Styles */
+        .page-header {
+            background: #eef5ff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        .page-header h4 {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .page-header span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background: #f1f5f9;
+        }
+
+        .table th {
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table td {
+            padding: 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        /* Button Styles */
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 16px;
+        }
+
+        .btn-primary {
+            background-color: #f97316;
+            border-color: #f97316;
+        }
+
+        .btn-primary:hover {
+            background-color: #ea580c;
+            border-color: #ea580c;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        /* Badge Styles */
+        .badge {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* Search Box */
+        .search-box {
+            max-width: 320px;
+        }
+
+        .search-box .form-control {
+            border-radius: 30px 0 0 30px;
+            border-right: none;
+            padding: 8px 16px;
+        }
+
+        .search-box .btn {
+            border-radius: 0 30px 30px 0;
+            background: transparent;
+            border-left: none;
+        }
+
+        /* Pagination */
+        .pagination-container {
+            padding: 16px;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 14px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #f1f5f9;
+            padding: 20px 24px;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #f1f5f9;
+            padding: 16px 24px;
+        }
+
+        /* Alert Styles */
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+            padding: 12px 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 12px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .action-buttons {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="d-flex">
+    <!-- Sidebar -->
+    {% include "_sidebar.html" %}
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 p-4">
+        <!-- Header -->
+        <div class="page-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-1"><i class="bi bi-list-ul"></i> List Domain</h4>
+                    <span>Daftar Domain</span>
+                </div>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} auto-dismiss">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Action Buttons + Search -->
+        <div class="d-flex mb-4 justify-content-between align-items-center">
+            <div class="d-flex action-buttons gap-2">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTambahDomain">
+                    <i class="bi bi-plus-circle me-1"></i> Tambah
+                </button>
+                <a href="{{ url_for('cek_all_domain') }}" class="btn btn-success">
+                    <i class="bi bi-shield-check me-1"></i> Cek All
+                </a>
+                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalHapusSemuaDomain">
+                    <i class="bi bi-trash me-1"></i> Hapus Semua
+                </button>
+            </div>
+            <form method="get" action="{{ url_for('list_domain') }}" class="search-box">
+                <div class="input-group">
+                    <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Cari domain..." autocomplete="off">
+                    <button class="btn btn-outline-secondary" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <div class="table-responsive">
+                <table id="tabel-domain" class="table">
+                    <thead>
+                        <tr>
+                            <th style="cursor:pointer;" onclick="sortTableNo()" id="no-header">
+                                <span>No</span>
+                                <span id="no-sort-icon" class="bi bi-arrow-down-up float-end ms-2"></span>
+                            </th>
+                            <th style="cursor:pointer;" onclick="sortTableDomain()" id="domain-header">
+                                <span>Domain</span>
+                                <span id="domain-sort-icon" class="bi bi-arrow-down-up float-end ms-2"></span>
+                            </th>
+                            <th style="cursor:pointer;" onclick="sortTableStatus()" id="status-header">
+                                <span>Status</span>
+                                <span id="status-sort-icon" class="bi bi-arrow-down-up float-end ms-2"></span>
+                            </th>
+                            <th>Terakhir Dicek</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for domain in domains %}
+                        <tr>
+                            <td>{{ loop.index + offset }}</td>
+                            <td>{{ domain.domain }}</td>
+                            <td>
+                                {% if domain.status and domain.status|lower == 'aman' %}
+                                    <span class="badge bg-info text-dark">AMAN</span>
+                                {% elif domain.status and domain.status|lower == 'diblokir' %}
+                                    <span class="badge bg-danger">DIBLOKIR</span>
+                                {% elif domain.status %}
+                                    <span class="badge bg-secondary">{{ domain.status }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Unknown</span>
+                                {% endif %}
+                                
+                                {% if domain.provider_detail %}
+                                    <button class="btn btn-sm btn-info ms-2" data-bs-toggle="collapse" 
+                                            data-bs-target="#detail-{{ domain.id }}">
+                                        <i class="bi bi-info-circle"></i>
+                                    </button>
+                                    <div id="detail-{{ domain.id }}" class="collapse provider-detail mt-2">
+                                        {% set provider_detail = domain.provider_detail | loads %} 
+                                        {% for provider, status in provider_detail.items() %}
+                                            <div class="provider-item mb-1">
+                                                <span class="fw-bold">{{ provider|upper }}:</span>
+                                                {% if status|upper == 'DIBLOKIR' %}
+                                                    <span class="badge bg-danger ms-2">{{ status }}</span>
+                                                {% elif status|upper == 'AMAN' %}
+                                                    <span class="badge bg-success ms-2">{{ status }}</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary ms-2">{{ status }}</span>
+                                                {% endif %}
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td>{{ domain.last_checked or '-' }}</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('cek_status_domain', domain_id=domain.id) }}" class="btn btn-warning btn-sm">
+                                        Cek Status
+                                    </a>
+                                    <a href="#"
+                                       class="btn btn-info btn-sm"
+                                       data-bs-toggle="modal"
+                                       data-bs-target="#modalEditDomain"
+                                       data-domain-id="{{ domain.id }}"
+                                       data-domain-name="{{ domain.domain }}">
+                                        Edit
+                                    </a>
+                                    <a href="{{ url_for('hapus_domain', domain_id=domain.id) }}" 
+                                       class="btn btn-danger btn-sm" 
+                                       onclick="return confirm('Yakin ingin hapus domain ini?');">
+                                        Hapus
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                Domain <strong>{{ q }}</strong> tidak ada atau belum ditambahkan.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            {% if domains %}
+            <div class="pagination-container">
+                <div class="d-flex align-items-center">
+                    <b class="me-2">Halaman :</b>
+                    {% set max_btn = 10 %}
+                    {% set start_page = page - ((page-1) % max_btn) %}
+                    {% set end_page = start_page + max_btn - 1 %}
+                    {% if end_page > total_pages %}
+                        {% set end_page = total_pages %}
+                    {% endif %}
+
+                    <!-- Previous Button -->
+                    {% if start_page > 1 %}
+                        <a href="{{ url_for('list_domain', page=start_page-1) }}" class="btn btn-outline-secondary btn-sm me-1">&laquo;</a>
+                    {% endif %}
+
+                    <!-- Page Numbers -->
+                    {% for p in range(start_page, end_page+1) %}
+                        {% if p == page %}
+                            <a href="{{ url_for('list_domain', page=p) }}" class="btn btn-primary btn-sm me-1">{{ p }}</a>
+                        {% else %}
+                            <a href="{{ url_for('list_domain', page=p) }}" class="btn btn-outline-secondary btn-sm me-1">{{ p }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    <!-- Next Button -->
+                    {% if end_page < total_pages %}
+                        <a href="{{ url_for('list_domain', page=end_page+1) }}" class="btn btn-outline-secondary btn-sm me-1">&raquo;</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TAMBAH DOMAIN -->
+<div class="modal fade" id="modalTambahDomain" tabindex="-1" aria-labelledby="modalTambahDomainLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="post" action="{{ url_for('add_domain') }}">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTambahDomainLabel">Tambah Domain</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label">Domain (satu/baris):</label>
+          <textarea name="domains" class="form-control" rows="3" required placeholder="contoh.com"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Simpan</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL EDIT DOMAIN -->
+<div class="modal fade" id="modalEditDomain" tabindex="-1" aria-labelledby="modalEditDomainLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="post" id="formEditDomain">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEditDomainLabel">Edit Domain</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label">Domain:</label>
+          <input type="text" name="domain" id="editDomainInput" class="form-control" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Update</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL HAPUS SEMUA DOMAIN -->
+<div class="modal fade" id="modalHapusSemuaDomain" tabindex="-1" aria-labelledby="modalHapusSemuaDomainLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="post" action="{{ url_for('hapus_semua_domain') }}">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalHapusSemuaDomainLabel">Hapus Semua Domain</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger mb-2">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <b>Yakin ingin menghapus SEMUA domain?</b><br>
+            Semua <b>({{ total_domains }})</b> domain milik Anda akan dihapus permanen!
+          </div>
+          <span class="text-danger"><b>Langkah ini tidak bisa dibatalkan!</b></span>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-danger">Hapus Semua</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Error Limit Domain -->
+<div class="modal fade" id="modalErrorLimitDomain" tabindex="-1" aria-labelledby="modalErrorLimitDomainLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content border-danger">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="modalErrorLimitDomainLabel">Batas Maksimal Domain Terlampaui</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+          {% if category == 'error_limit' %}
+            <p>{{ message }}</p>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Alert auto-dismiss in 5 seconds
+setTimeout(function(){
+    document.querySelectorAll('.auto-dismiss').forEach(function(el){
+        el.style.display = 'none';
+    });
+}, 5000);
+
+let noSortAsc = true;
+let domainSortAsc = true;
+let statusSortAsc = true;
+
+function sortTableNo() {
+    const table = document.getElementById("tabel-domain");
+    const tbody = table.querySelector("tbody");
+    const rows = Array.from(tbody.querySelectorAll("tr")).filter(row => row.querySelectorAll("td").length > 1);
+
+    rows.sort((a, b) => {
+        let numA = parseInt(a.cells[0].innerText.trim());
+        let numB = parseInt(b.cells[0].innerText.trim());
+        if (noSortAsc) {
+            return numA - numB;
+        } else {
+            return numB - numA;
+        }
+    });
+
+    rows.forEach(row => tbody.appendChild(row));
+    const icon = document.getElementById("no-sort-icon");
+    icon.className = noSortAsc ? "bi bi-arrow-up" : "bi bi-arrow-down";
+    noSortAsc = !noSortAsc;
+}
+
+function sortTableDomain() {
+    const table = document.getElementById("tabel-domain");
+    const tbody = table.querySelector("tbody");
+    const rows = Array.from(tbody.querySelectorAll("tr")).filter(row => row.querySelectorAll("td").length > 1);
+
+    rows.sort((a, b) => {
+        let textA = a.cells[1].innerText.trim().toLowerCase();
+        let textB = b.cells[1].innerText.trim().toLowerCase();
+        if (domainSortAsc) {
+            return textA.localeCompare(textB);
+        } else {
+            return textB.localeCompare(textA);
+        }
+    });
+
+    rows.forEach(row => tbody.appendChild(row));
+    const icon = document.getElementById("domain-sort-icon");
+    icon.className = domainSortAsc ? "bi bi-arrow-up" : "bi bi-arrow-down";
+    domainSortAsc = !domainSortAsc;
+}
+
+function sortTableStatus() {
+    const table = document.getElementById("tabel-domain");
+    const tbody = table.querySelector("tbody");
+    const rows = Array.from(tbody.querySelectorAll("tr")).filter(row => row.querySelectorAll("td").length > 1);
+
+    rows.sort((a, b) => {
+        let textA = a.cells[2].innerText.trim();
+        let textB = b.cells[2].innerText.trim();
+        if (statusSortAsc) {
+            return textA.localeCompare(textB);
+        } else {
+            return textB.localeCompare(textA);
+        }
+    });
+
+    rows.forEach(row => tbody.appendChild(row));
+    const icon = document.getElementById("status-sort-icon");
+    icon.className = statusSortAsc ? "bi bi-arrow-up" : "bi bi-arrow-down";
+    statusSortAsc = !statusSortAsc;
+}
+
+// Handle modal Edit Domain
+document.addEventListener('DOMContentLoaded', function () {
+    var editModal = document.getElementById('modalEditDomain');
+    if (editModal) {
+        editModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            var domainId = button.getAttribute('data-domain-id');
+            var domainName = button.getAttribute('data-domain-name');
+            document.getElementById('editDomainInput').value = domainName;
+            document.getElementById('formEditDomain').action = '/trustpositif/edit_domain/' + domainId;
+        });
+    }
+
+    // Check for limit error modal
+    var hasLimitError = false;
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      {% if category == 'error_limit' %}
+        hasLimitError = true;
+      {% endif %}
+    {% endfor %}
+    if (hasLimitError) {
+        var modal = new bootstrap.Modal(document.getElementById('modalErrorLimitDomain'));
+        modal.show();
+    }
+});
+</script>
+</body>
+</html>
